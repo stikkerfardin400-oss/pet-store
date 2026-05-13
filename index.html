@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>暖暖宠物商店 - 找到你的小伴侣</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #333; background: #fff; line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    :root {
+      --orange: #f97316; --orange-light: #fff7ed; --gray: #6b7280;
+      --gray-light: #f9fafb;
+    }
+
+    /* Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 32px; height: 64px; background: #fff; border-bottom: 1px solid #f3f3f3;
+    }
+    .nav .logo { font-size: 20px; font-weight: 700; color: var(--orange); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: #555; font-size: 15px; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-cta {
+      padding: 8px 20px; background: var(--orange); color: #fff !important;
+      border-radius: 8px; font-weight: 600; font-size: 14px;
+    }
+    .nav-cta:hover { background: #ea580c; }
+
+    /* Hero */
+    .hero {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1100px; margin: 0 auto; padding: 100px 32px;
+    }
+    .hero-text h1 { font-size: 48px; font-weight: 800; line-height: 1.2; letter-spacing: -1px; }
+    .hero-text h1 span { color: var(--orange); }
+    .hero-text p { font-size: 18px; color: var(--gray); margin: 20px 0 32px; max-width: 460px; }
+    .hero-btns { display: flex; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 14px 32px; border-radius: 10px; font-size: 16px;
+      font-weight: 600; transition: all 0.2s;
+    }
+    .btn-primary { background: var(--orange); color: #fff; }
+    .btn-primary:hover { background: #ea580c; transform: translateY(-1px); }
+    .btn-outline { border: 2px solid #ddd; color: #555; }
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+    .hero-img {
+      width: 420px; height: 420px; border-radius: 24px; overflow: hidden;
+      background: var(--orange-light); display: flex; align-items: center; justify-content: center;
+      font-size: 140px;
+    }
+
+    /* Section */
+    section { padding: 80px 32px; }
+    .section-hd { text-align: center; margin-bottom: 56px; }
+    .section-hd h2 { font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+    .section-hd p { color: var(--gray); font-size: 16px; }
+
+    /* Categories */
+    .categories { background: var(--gray-light); }
+    .cat-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .cat-card {
+      background: #fff; border-radius: 16px; padding: 40px 24px; text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05); transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cat-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .cat-card .icon { font-size: 48px; margin-bottom: 16px; }
+    .cat-card h3 { font-size: 18px; margin-bottom: 8px; }
+    .cat-card p { font-size: 14px; color: var(--gray); }
+
+    /* Pets grid */
+    .pets-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .pet-card {
+      background: #fff; border-radius: 16px; overflow: hidden;
+      border: 1px solid #f0f0f0; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .pet-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .pet-img {
+      height: 200px; display: flex; align-items: center; justify-content: center;
+      font-size: 80px;
+    }
+    .pet-info { padding: 20px; }
+    .pet-info h3 { font-size: 18px; display: flex; justify-content: space-between; }
+    .pet-info h3 .price { color: var(--orange); font-size: 16px; }
+    .pet-info .breed { font-size: 13px; color: #999; margin: 4px 0 12px; }
+    .pet-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag {
+      padding: 4px 10px; border-radius: 20px; font-size: 12px;
+      background: var(--orange-light); color: var(--orange);
+    }
+
+    /* Services */
+    .services { background: var(--gray-light); }
+    .svc-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .svc-card { text-align: center; padding: 32px 24px; }
+    .svc-card .icon { font-size: 40px; margin-bottom: 16px; }
+    .svc-card h3 { font-size: 18px; margin-bottom: 8px; }
+    .svc-card p { font-size: 14px; color: var(--gray); }
+
+    /* Contact */
+    .contact { text-align: center; }
+    .contact-box {
+      max-width: 500px; margin: 0 auto; padding: 48px;
+      background: var(--orange-light); border-radius: 20px;
+    }
+    .contact-box h3 { font-size: 24px; margin-bottom: 12px; }
+    .contact-box p { color: var(--gray); margin-bottom: 24px; }
+    .contact-box .info { font-size: 15px; color: #555; margin-bottom: 8px; }
+
+    /* Footer */
+    .footer {
+      background: #111; color: #999; padding: 48px 32px 32px;
+    }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+    .footer h4 { color: #fff; margin-bottom: 16px; font-size: 14px; }
+    .footer p, .footer li { font-size: 14px; margin-bottom: 8px; }
+    .footer ul { list-style: none; }
+    .footer-bottom {
+      margin-top: 40px; padding-top: 24px; border-top: 1px solid #222;
+      text-align: center; font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .hero { flex-direction: column; padding: 60px 20px; text-align: center; }
+      .hero-text h1 { font-size: 36px; }
+      .hero-text p { max-width: 100%; }
+      .hero-img { width: 280px; height: 280px; font-size: 100px; margin-top: 40px; }
+      .cat-grid, .pets-grid { grid-template-columns: repeat(2, 1fr); }
+      .svc-grid, .footer-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="logo">🐾 暖暖宠物</div>
+    <ul class="nav-links">
+      <li><a href="#pets">宠物领养</a></li>
+      <li><a href="#services">服务</a></li>
+      <li><a href="#about">关于我们</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">预约看宠</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-text">
+      <h1>找一个<span>毛茸茸</span><br>的小伙伴回家</h1>
+      <p>我们精选健康可爱的宠物，提供专业养护服务，帮你找到最合适的家庭伙伴。</p>
+      <div class="hero-btns">
+        <a href="#pets" class="btn btn-primary">查看宠物</a>
+        <a href="#services" class="btn btn-outline">了解更多</a>
+      </div>
+    </div>
+    <div class="hero-img">🐶</div>
+  </header>
+
+  <section class="categories" id="pets">
+    <div class="section-hd">
+      <h2>宠物分类</h2>
+      <p>选择你喜欢的类型，找到最适合你的小伙伴</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="icon">🐕</div>
+        <h3>狗狗</h3>
+        <p>金毛、柯基、柴犬等多个品种</p>
+      </div>
+      <div class="cat-card">
+        <div class="icon">🐈</div>
+        <h3>猫咪</h3>
+        <p>英短、布偶、橘猫等可爱猫咪</p>
+      </div>
+      <div class="cat-card">
+        <div class="icon">🐦</div>
+        <h3>鸟类</h3>
+        <p>鹦鹉、金丝雀等观赏鸟类</p>
+      </div>
+      <div class="cat-card">
+        <div class="icon">🐟</div>
+        <h3>水族</h3>
+        <p>热带鱼、金鱼等水族宠物</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-hd">
+      <h2>热门宠物</h2>
+      <p>我们精心挑选的最受欢迎的小伙伴们</p>
+    </div>
+    <div class="pets-grid">
+      <div class="pet-card">
+        <div class="pet-img" style="background: #fef3c7;">🐕</div>
+        <div class="pet-info">
+          <h3>小黄 <span class="price">¥3,800</span></h3>
+          <div class="breed">金毛寻回犬 · 3个月</div>
+          <div class="pet-tags"><span class="tag">温顺</span><span class="tag">活泼</span></div>
+        </div>
+      </div>
+      <div class="pet-card">
+        <div class="pet-img" style="background: #fce7f3;">🐈</div>
+        <div class="pet-info">
+          <h3>团团 <span class="price">¥4,200</span></h3>
+          <div class="breed">英国短毛猫 · 4个月</div>
+          <div class="pet-tags"><span class="tag">粘人</span><span class="tag">安静</span></div>
+        </div>
+      </div>
+      <div class="pet-card">
+        <div class="pet-img" style="background: #fff7ed;">🐕</div>
+        <div class="pet-info">
+          <h3>豆豆 <span class="price">¥5,500</span></h3>
+          <div class="breed">柴犬 · 5个月</div>
+          <div class="pet-tags"><span class="tag">忠诚</span><span class="tag">机灵</span></div>
+        </div>
+      </div>
+      <div class="pet-card">
+        <div class="pet-img" style="background: #f0fdf4;">🐈</div>
+        <div class="pet-info">
+          <h3>咪咪 <span class="price">¥3,200</span></h3>
+          <div class="breed">布偶猫 · 3个月</div>
+          <div class="pet-tags"><span class="tag">颜值高</span><span class="tag">温柔</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="section-hd">
+      <h2>我们的服务</h2>
+      <p>不止售卖，我们提供宠物一生的关怀</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="icon">🏥</div>
+        <h3>健康检查</h3>
+        <p>每只宠物售前完成全面体检，接种疫苗，保证健康到家</p>
+      </div>
+      <div class="svc-card">
+        <div class="icon">✂️</div>
+        <h3>美容护理</h3>
+        <p>专业洗护、修剪造型、SPA护理，让宠物保持最佳状态</p>
+      </div>
+      <div class="svc-card">
+        <div class="icon">🏨</div>
+        <h3>寄养服务</h3>
+        <p>出差旅行无忧，提供温馨舒适的寄养环境和专业照料</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="contact-box">
+      <h3>预约看宠 🐾</h3>
+      <p>欢迎来店与小动物们互动，找到最合适的小伙伴</p>
+      <div class="info">📍 上海市浦东新区宠物乐园路88号</div>
+      <div class="info">📞 021-8888-6666</div>
+      <div class="info">🕐 营业时间：每日 9:00 - 20:00</div>
+      <a href="#" class="btn btn-primary" style="margin-top: 20px;">预约看宠</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <h4>🐾 暖暖宠物商店</h4>
+          <p>用心连接每一个家庭和他们的毛孩子。<br>十年经营，值得信赖。</p>
+        </div>
+        <div>
+          <h4>快速链接</h4>
+          <ul>
+            <li>宠物领养</li>
+            <li>美容预约</li>
+            <li>寄养服务</li>
+            <li>常见问题</li>
+          </ul>
+        </div>
+        <div>
+          <h4>关注我们</h4>
+          <ul>
+            <li>微信公众号</li>
+            <li>小红书</li>
+            <li>抖音</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 暖暖宠物商店 — 每一个生命都值得温柔对待</div>
+    </div>
+  </footer>
+
+</body>
+</html>
